@@ -9,14 +9,14 @@ res={}
 for k,(v,t,stab) in L.items():
     best=None
     for i in range(3):
-        raw=f'f/{k}_{i}_raw.mp3'
+        raw=f'g/{k}_{i}_raw.mp3'
         if not tts(v,ANC+t,raw,stab=stab): continue
         r=stt(raw); ws=[w for w in r['words'] if w['type']=='word']
         idx=[j for j,w in enumerate(ws) if 'оңойд' in w['text'].lower() or 'оңойд' in w['text'].lower()]
         if not idx: print(k,i,'no anchor',r['text']);continue
         a=ws[idx[0]]; nxt=ws[idx[0]+1]['start'] if idx[0]+1<len(ws) else a['end']+0.3
         cut=a['end']+min(0.25,(nxt-a['end'])*0.5)
-        out=f'f/{k}_{i}.wav'
+        out=f'g/{k}_{i}.wav'
         subprocess.run(['ffmpeg','-y','-v','0','-ss',str(cut),'-i',raw,'-af','afade=t=in:d=0.03,silenceremove=stop_periods=1:stop_duration=0.4:stop_threshold=-45dB:start_periods=0','-ar','44100','-ac','1',out])
         rest=r['text'].split(a['text'],1)[-1]
         sim=difflib.SequenceMatcher(None,norm(rest),norm(t)).ratio()

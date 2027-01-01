@@ -1,7 +1,7 @@
 import sys,json,requests
 def tts(vid,text,out,stab=0.35,model='eleven_v4',lang='ky'):
     r=requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128',headers={'xi-api-key':'x'},
-      json={'text':text,'model_id':model,'language_code':lang,'voice_settings':{'stability':stab,'similarity_boost':0.8,'style':0.6,'use_speaker_boost':True}},timeout=120)
+      json={'text':text,'model_id':model,'language_code':lang,'voice_settings':{'stability':stab,'similarity_boost':0.8,'style':0.5,'use_speaker_boost':True,'speed':1.15}},timeout=120)
     if r.status_code!=200: print(out,r.status_code,r.text[:300]); return False
     open(out,'wb').write(r.content); return True
 E='5nrESdnQFk8ioWUNBT67';A='F7SOMiJ3vA0KgxqVJDCG';O='1qGK8vEXT1ZbVsMVwOOW';H='EXrioWz95lYQFbkrU375'
